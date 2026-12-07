@@ -1,0 +1,21 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: hass-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+    ports:
+      - "1433:1433"
+    volumes:
+      - hass-sqldata:/var/opt/mssql
+
+  redis:
+    image: redis:7-alpine
+    container_name: hass-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  hass-sqldata:
