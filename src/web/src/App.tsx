@@ -1,7 +1,10 @@
+import { Button } from '@/components/ui/button'
+
 function App() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-900">
-      <h1 className="text-4xl font-bold text-white">HASS</h1>
+    <main className="flex min-h-screen flex-col items-center justify-center gap-6">
+      <h1 className="text-4xl font-bold">HASS</h1>
+      <Button>Check shadcn works</Button>
     </main>
   )
 }
